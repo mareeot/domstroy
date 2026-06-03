@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ФУНДАМЕНТ — Строительство домов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<nav>
+  <a href="#" class="logo">ФУНДА<span>МЕНТ</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#why">О нас</a></li>
+    <li><a href="#process">Процесс</a></li>
+    <li><a href="#projects">Проекты</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#form" class="nav-cta">Рассчитать стоимость</a>
+    <div class="burger" id="burger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Строительство домов под ключ</div>
+    <h1 class="hero-title">
+      Ваш дом —<br>
+      <em>ваша</em><br>
+      крепость
+    </h1>
+    <p class="hero-desc">
+      Строим дома из газобетона, кирпича и дерева с гарантией 10 лет. Фиксированная цена в договоре — никаких скрытых доплат.
+    </p>
+    <div class="hero-actions">
+      <a href="#form" class="btn-primary">Рассчитать стоимость</a>
+      <a href="#projects" class="btn-ghost">Смотреть проекты</a>
+    </div>
+    <div class="hero-stats" id="heroStats">
+      <div>
+        <div class="stat-num"><span class="stat-counter" data-target="287">0</span><span>+</span></div>
+        <div class="stat-label">домов<br>построено</div>
+      </div>
+      <div>
+        <div class="stat-num"><span class="stat-counter" data-target="10">0</span><span> лет</span></div>
+        <div class="stat-label">гарантия<br>на строение</div>
+      </div>
+      <div>
+        <div class="stat-num"><span class="stat-counter" data-target="14">0</span><span>+</span></div>
+        <div class="stat-label">лет<br>на рынке</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-img-placeholder">
+      <img src="images/hero.jpg" alt="Дом мечты" class="hero-img">
+    </div>
+
+    <div class="hero-badge" id="heroBadge">
+      <div class="hero-badge-label">Успели в сезон</div>
+      <div class="hero-badge-value">от 90 дней</div>
+      <div class="hero-badge-sub">коробка под ключ</div>
+    </div>
+  </div>
+</section>
+
+<section class="form-section" id="form">
+  <div class="form-inner">
+    <div class="form-left">
+      <div class="section-tag" style="color:var(--clay)">Бесплатный расчёт</div>
+      <h2>Узнайте стоимость<br>вашего <em>будущего</em><br>дома</h2>
+      <p>Заполните форму — наш инженер перезвонит в течение 15 минут и рассчитает точную смету бесплатно.</p>
+      <div class="form-trust">
+        <div class="form-trust-item">Фиксированная цена в договоре</div>
+        <div class="form-trust-item">Без скрытых платежей</div>
+        <div class="form-trust-item">Сдача в срок или штраф</div>
+        <div class="form-trust-item">Гарантия 10 лет письменно</div>
+      </div>
+    </div>
+
+    <div class="calc-form">
+      <div class="calc-title">Калькулятор стоимости</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Тип строения</label>
+          <select id="houseType">
+            <option value="">Выберите...</option>
+            <option>Одноэтажный дом</option>
+            <option>Двухэтажный дом</option>
+            <option>Дом с мансардой</option>
+            <option>Таунхаус</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Материал</label>
+          <select id="material">
+            <option value="">Выберите...</option>
+            <option>Газобетон</option>
+            <option>Кирпич</option>
+            <option>Брус</option>
+            <option>Каркасный</option>
+          </select>
+        </div>
+
+        <div class="form-group slider-group">
+          <div class="slider-label">
+            <label>Площадь дома</label>
+            <span class="slider-val" id="areaVal">120 м²</span>
+          </div>
+          <input type="range" id="areaRange" min="60" max="400" value="120" step="10">
+        </div>
+
+        <div class="form-group">
+          <label>Ваше имя</label>
+          <input type="text" id="name" placeholder="Иван Петров">
+        </div>
+        <div class="form-group">
+          <label>Телефон</label>
+          <input type="tel" id="phone" placeholder="+7 (___) ___-__-__">
+        </div>
+
+        <div class="form-group full">
+          <label>Ориентировочная стоимость</label>
+          <div class="price-display">
+            <span style="color:var(--stone);font-size:14px">от</span>
+            <span id="priceDisplay" class="price-value">2 640 000 ₽</span>
+          </div>
+        </div>
+      </div>
+      <button class="submit-btn" onclick="submitForm()">Получить точный расчёт бесплатно →</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности.<br>Мы не передаём данные третьим лицам.</p>
+    </div>
+  </div>
+</section>
+
+<section class="facts-bar">
+  <div class="facts-inner">
+    <div class="fact-item">
+      <div class="fact-icon">🏗️</div>
+      <div class="fact-info">
+        <div class="fact-num">94%</div>
+        <div class="fact-desc">домов сданы раньше срока</div>
+      </div>
+    </div>
+    <div class="fact-item">
+      <div class="fact-icon">📋</div>
+      <div class="fact-info">
+        <div class="fact-num">0</div>
+        <div class="fact-desc">скрытых доплат — цена<br>фиксируется в договоре</div>
+      </div>
+    </div>
+    <div class="fact-item">
+      <div class="fact-icon">🏭</div>
+      <div class="fact-info">
+        <div class="fact-num">12</div>
+        <div class="fact-desc">банков-партнёров<br>по ипотеке</div>
+      </div>
+    </div>
+    <div class="fact-item">
+      <div class="fact-icon">👷</div>
+      <div class="fact-info">
+        <div class="fact-num">7+</div>
+        <div class="fact-desc">лет средний стаж<br>наших бригад</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="section-tag reveal">Почему выбирают нас</div>
+  <h2 class="section-title reveal">Строим честно,<br>сдаём <em>в срок</em></h2>
+
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon">
+        <svg viewBox="0 0 48 48" width="36"><circle cx="24" cy="24" r="20" fill="none" stroke="var(--rust)" stroke-width="2"/><path d="M18 24l4 4 8-8" fill="none" stroke="var(--rust)" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="why-num">01</div>
+      <h3>Фиксированная цена</h3>
+      <p>Стоимость прописывается в договоре до начала работ. Никаких скрытых расходов и допсоглашений посередине стройки.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">
+        <svg viewBox="0 0 48 48" width="36"><path d="M24 6a18 18 0 100 36 18 18 0 000-36z" fill="none" stroke="var(--rust)" stroke-width="2"/><path d="M16 28l4 4 12-12" fill="none" stroke="var(--rust)" stroke-width="2.5" stroke-linecap="round"/><path d="M24 10v5m0 18v5" fill="none" stroke="var(--rust)" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="why-num">02</div>
+      <h3>Гарантия 10 лет</h3>
+      <p>Письменная гарантия на конструктив и кровлю. Если что-то выйдет из строя по нашей вине — устраним за наш счёт.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">
+        <svg viewBox="0 0 48 48" width="36"><circle cx="24" cy="16" r="8" fill="none" stroke="var(--rust)" stroke-width="2"/><path d="M12 40c0-6.627 5.373-12 12-12s12 5.373 12 12" fill="none" stroke="var(--rust)" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="why-num">03</div>
+      <h3>Собственные бригады</h3>
+      <p>Никаких субподрядчиков. Все работы выполняют наши штатные специалисты с опытом от 7 лет.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">
+        <svg viewBox="0 0 48 48" width="36"><rect x="8" y="20" width="32" height="22" rx="2" fill="none" stroke="var(--rust)" stroke-width="2"/><circle cx="24" cy="31" r="3" fill="none" stroke="var(--rust)" stroke-width="2"/><path d="M8 26h32" stroke="var(--rust)" stroke-width="2"/></svg>
+      </div>
+      <div class="why-num">04</div>
+      <h3>Фотоотчёт каждую неделю</h3>
+      <p>Личный кабинет со стройкой онлайн. Видите каждый этап без необходимости ехать на объект.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">
+        <svg viewBox="0 0 48 48" width="36"><path d="M6 24h4l3-8 4 12 4-16 4 12 3-6 4 6h10" fill="none" stroke="var(--rust)" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="why-num">05</div>
+      <h3>Сдача в срок</h3>
+      <p>Штрафные санкции за просрочку прописаны в договоре. Из 287 домов 94% сданы раньше срока.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">
+        <svg viewBox="0 0 48 48" width="36"><rect x="10" y="8" width="28" height="32" rx="3" fill="none" stroke="var(--rust)" stroke-width="2"/><path d="M16 28h16M16 34h8" stroke="var(--rust)" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="18" r="4" fill="none" stroke="var(--rust)" stroke-width="2"/></svg>
+      </div>
+      <div class="why-num">06</div>
+      <h3>Ипотека и рассрочка</h3>
+      <p>Работаем с 12 банками. Помогаем оформить сельскую ипотеку под 3% и семейную под 6%.</p>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="process-inner">
+    <div class="section-tag reveal">Как мы работаем</div>
+    <h2 class="section-title reveal">5 шагов от<br><em>мечты</em> до ключей</h2>
+
+    <div class="process-steps" id="processSteps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>Консультация</h4>
+        <p>Бесплатно выезжаем на участок, оцениваем грунт и выдаём смету</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>Проект</h4>
+        <p>Архитектурный и конструктивный проект по вашему ТЗ за 2 недели</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>Договор</h4>
+        <p>Фиксируем цену, сроки и гарантии. Никаких устных договорённостей</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4>Строительство</h4>
+        <p>Ведём работы под авторским надзором с еженедельными отчётами</p>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <h4>Передача</h4>
+        <p>Подписываем акт, вручаем ключи и гарантийный паспорт</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="projects-header">
+    <div>
+      <div class="section-tag reveal">Наши работы</div>
+      <h2 class="section-title reveal">Построенные<br><em>дома</em></h2>
+    </div>
+    <a href="#" class="see-all reveal">Все проекты</a>
+  </div>
+
+  <div class="projects-grid" id="projectsGrid">
+    <div class="project-card">
+      <div class="project-visual">
+        <div class="project-bg">
+          <img src="images/project1.jpg" alt="Проект Лесной уют" class="project-img">
+        </div>
+        <div class="project-overlay">
+          <div class="project-type">Газобетон · 2 этажа</div>
+          <div class="project-name">«Лесной уют» — 186 м²</div>
+          <div class="project-meta"><span>Подмосковье</span><span>•</span><span>7,2 млн ₽</span><span>•</span><span>90 дней</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-visual">
+        <div class="project-bg">
+          <img src="images/project2.jpg" alt="Проект Классика" class="project-img">
+        </div>
+        <div class="project-overlay">
+          <div class="project-type">Кирпич · 1 этаж</div>
+          <div class="project-name">«Классика» — 124 м²</div>
+          <div class="project-meta"><span>Раменское</span><span>•</span><span>4,8 млн ₽</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-visual">
+        <div class="project-bg">
+          <img src="images/project3.jpg" alt="Проект Скандинавия" class="project-img">
+        </div>
+        <div class="project-overlay">
+          <div class="project-type">Каркас · Мансарда</div>
+          <div class="project-name">«Скандинавия» — 148 м²</div>
+          <div class="project-meta"><span>Дмитров</span><span>•</span><span>5,6 млн ₽</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="materials">
+  <div class="materials-inner">
+    <div class="section-tag reveal">Материалы</div>
+    <h2 class="section-title reveal">Строим из <em>проверенных</em><br>материалов</h2>
+    <div class="materials-grid">
+      <div class="material-card reveal">
+        <div class="material-icon">
+          <svg viewBox="0 0 60 60" width="48"><rect x="10" y="15" width="40" height="35" fill="#d4c5a9" rx="2"/><rect x="10" y="15" width="40" height="35" fill="rgba(180,130,80,0.2)" rx="2"/><rect x="14" y="20" width="10" height="8" fill="#a0c0d8"/><rect x="30" y="20" width="10" height="8" fill="#a0c0d8"/><rect x="22" y="37" width="16" height="13" fill="#4a3628"/></svg>
+        </div>
+        <h3>Газобетон</h3>
+        <p>Тёплый, экологичный, лёгкий. Оптимальное соотношение цены и качества для круглогодичного проживания.</p>
+      </div>
+      <div class="material-card reveal">
+        <div class="material-icon">
+          <svg viewBox="0 0 60 60" width="48"><rect x="10" y="15" width="40" height="35" fill="#b85a30" rx="2"/><rect x="12" y="17" width="8" height="8" fill="#d4c5a9"/><rect x="22" y="17" width="8" height="8" fill="#d4c5a9"/><rect x="32" y="17" width="8" height="8" fill="#d4c5a9"/><rect x="12" y="27" width="8" height="8" fill="#d4c5a9"/><rect x="22" y="27" width="8" height="8" fill="#d4c5a9"/><rect x="32" y="27" width="8" height="8" fill="#d4c5a9"/><rect x="22" y="37" width="16" height="13" fill="#3a2c20"/></svg>
+        </div>
+        <h3>Кирпич</h3>
+        <p>Классика долговечности. Престижный внешний вид, высокая прочность и отличная шумоизоляция.</p>
+      </div>
+      <div class="material-card reveal">
+        <div class="material-icon">
+          <svg viewBox="0 0 60 60" width="48"><rect x="10" y="20" width="40" height="30" fill="#8a7a5a" rx="2"/><rect x="14" y="24" width="36" height="22" fill="#a09060" rx="1"/><polygon points="10,20 30,8 50,20" fill="#5a4a35"/><rect x="22" y="38" width="16" height="12" fill="#3a2c20"/></svg>
+        </div>
+        <h3>Дерево / Брус</h3>
+        <p>Натуральный микроклимат, естественная красота. Идеальный выбор для загородного дома.</p>
+      </div>
+      <div class="material-card reveal">
+        <div class="material-icon">
+          <svg viewBox="0 0 60 60" width="48"><rect x="10" y="18" width="40" height="32" fill="#c4b49a" rx="2"/><rect x="12" y="20" width="36" height="8" fill="#b0a080"/><rect x="12" y="34" width="36" height="8" fill="#b0a080"/><rect x="12" y="28" width="36" height="6" fill="#a09070"/><rect x="22" y="40" width="16" height="10" fill="#4a3628"/></svg>
+        </div>
+        <h3>Каркас</h3>
+        <p>Быстровозводимые конструкции без усадки. Современные технологии для максимальной энергоэффективности.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="partners">
+  <div class="partners-inner">
+    <div class="section-tag reveal">Нам доверяют</div>
+    <h2 class="section-title reveal">Ведущие <em>бренды</em><br>и партнёры</h2>
+    <div class="partners-logos">
+      <div class="partner-logo reveal">
+        <svg viewBox="0 0 60 40" width="40"><rect x="0" y="8" width="60" height="24" rx="4" fill="rgba(180,130,80,0.15)"/><text x="30" y="26" text-anchor="middle" fill="var(--stone)" font-size="12" font-weight="600" font-family="sans-serif">RW</text></svg>
+        <span>ROCKWOOL</span>
+      </div>
+      <div class="partner-logo reveal">
+        <svg viewBox="0 0 60 40" width="40"><rect x="0" y="8" width="60" height="24" rx="4" fill="rgba(180,130,80,0.15)"/><text x="30" y="26" text-anchor="middle" fill="var(--stone)" font-size="12" font-weight="600" font-family="sans-serif">KN</text></svg>
+        <span>KNAUF</span>
+      </div>
+      <div class="partner-logo reveal">
+        <svg viewBox="0 0 60 40" width="40"><rect x="0" y="8" width="60" height="24" rx="4" fill="rgba(180,130,80,0.15)"/><text x="30" y="26" text-anchor="middle" fill="var(--stone)" font-size="12" font-weight="600" font-family="sans-serif">CR</text></svg>
+        <span>CERA</span>
+      </div>
+      <div class="partner-logo reveal">
+        <svg viewBox="0 0 60 40" width="40"><rect x="0" y="8" width="60" height="24" rx="4" fill="rgba(180,130,80,0.15)"/><text x="30" y="26" text-anchor="middle" fill="var(--stone)" font-size="12" font-weight="600" font-family="sans-serif">PT</text></svg>
+        <span>POROTHERM</span>
+      </div>
+      <div class="partner-logo reveal">
+        <svg viewBox="0 0 60 40" width="40"><rect x="0" y="8" width="60" height="24" rx="4" fill="rgba(180,130,80,0.15)"/><text x="30" y="26" text-anchor="middle" fill="var(--stone)" font-size="12" font-weight="600" font-family="sans-serif">TZ</text></svg>
+        <span>TIZOL</span>
+      </div>
+      <div class="partner-logo reveal">
+        <svg viewBox="0 0 60 40" width="40"><rect x="0" y="8" width="60" height="24" rx="4" fill="rgba(180,130,80,0.15)"/><text x="30" y="26" text-anchor="middle" fill="var(--stone)" font-size="12" font-weight="600" font-family="sans-serif">IS</text></svg>
+        <span>ISOVER</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="reviews-inner">
+    <div class="section-tag reveal" style="color:var(--clay)">Отзывы клиентов</div>
+    <h2 class="section-title reveal" style="color:var(--warm-white)">Что говорят<br><em>наши клиенты</em></h2>
+
+    <div class="reviews-grid" id="reviewsGrid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«Строили дом 158 м² из газобетона. Сдали ровно в срок, как и договаривались. Цена не изменилась ни на копейку. Очень доволен!»</p>
+        <div class="review-author">
+          <div class="review-avatar">
+            <div class="avatar-placeholder" style="background:#8a5a3a">А</div>
+          </div>
+          <div>
+            <div class="review-name">Алексей Морозов</div>
+            <div class="review-city">Подольск · 2024</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«Получили ключи на 2 недели раньше срока. Это был шок! Все соседи спрашивают контакты строителей. Качество — выше ожиданий.»</p>
+        <div class="review-author">
+          <div class="review-avatar">
+            <div class="avatar-placeholder" style="background:#3a5a4a">Е</div>
+          </div>
+          <div>
+            <div class="review-name">Елена Захарова</div>
+            <div class="review-city">Домодедово · 2024</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«Боялся строить дом — слышал много ужасов. С Фундаментом всё прозрачно: фото каждую неделю, менеджер всегда на связи. Рекомендую!»</p>
+        <div class="review-author">
+          <div class="review-avatar">
+            <div class="avatar-placeholder" style="background:#2a3a5a">С</div>
+          </div>
+          <div>
+            <div class="review-name">Сергей Воронов</div>
+            <div class="review-city">Серпухов · 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guarantee">
+  <div class="section-tag reveal">Наши гарантии</div>
+  <h2 class="section-title reveal">Строим так, чтобы<br>вы <em>не беспокоились</em></h2>
+
+  <div class="guarantee-grid">
+    <div class="guarantee-visual reveal" id="guaranteeVisual">
+      <div class="guarantee-big-num"><span>10</span><br>лет</div>
+      <p style="font-size:15px;color:var(--stone);line-height:1.7;margin-top:16px">Письменная гарантия на все несущие конструкции, фундамент и кровлю. Это не просто слова — это юридически оформленный документ.</p>
+    </div>
+
+    <div class="guarantee-items">
+      <div class="guarantee-item reveal">
+        <div class="guarantee-icon">🏗️</div>
+        <div>
+          <h4>Фиксированная смета</h4>
+          <p>Цена в договоре — это финальная цена. Если мы ошиблись при расчёте, это наши убытки, не ваши.</p>
+        </div>
+      </div>
+      <div class="guarantee-item reveal">
+        <div class="guarantee-icon">📅</div>
+        <div>
+          <h4>Штраф за просрочку</h4>
+          <p>0.1% от стоимости договора за каждый день просрочки. Прямо в договоре.</p>
+        </div>
+      </div>
+      <div class="guarantee-item reveal">
+        <div class="guarantee-icon">🔍</div>
+        <div>
+          <h4>Технадзор включён</h4>
+          <p>Независимый технадзор за нашим счётом на всех этапах строительства.</p>
+        </div>
+      </div>
+      <div class="guarantee-item reveal">
+        <div class="guarantee-icon">📱</div>
+        <div>
+          <h4>Онлайн-стройка</h4>
+          <p>Смотрите на ход работ в реальном времени через личный кабинет.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-bottom">
+  <h2>Готовы начать<br>строить дом?</h2>
+  <p>Бесплатная консультация и выезд на участок. Без обязательств.</p>
+  <div class="cta-actions">
+    <a href="#form" class="btn-white">Рассчитать стоимость</a>
+    <a href="tel:+74951234567" class="btn-outline-white">+7 (495) 123-45-67</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <a href="#" class="logo">ФУНДА<span style="color:var(--rust)">МЕНТ</span></a>
+    <p>Строим качественные дома с 2010 года. Более 287 счастливых семей по всей России.</p>
+  </div>
+  <div class="footer-col">
+    <h5>Услуги</h5>
+    <ul>
+      <li><a href="#">Строительство под ключ</a></li>
+      <li><a href="#">Проектирование</a></li>
+      <li><a href="#">Фундамент</a></li>
+      <li><a href="#">Кровля</a></li>
+      <li><a href="#">Отделка</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h5>Компания</h5>
+    <ul>
+      <li><a href="#">О нас</a></li>
+      <li><a href="#">Проекты</a></li>
+      <li><a href="#">Отзывы</a></li>
+      <li><a href="#">Вакансии</a></li>
+      <li><a href="#">Контакты</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h5>Связь</h5>
+    <div class="footer-contact">
+      <a href="tel:+74951234567" class="footer-phone">+7 (495) 123-45-67</a>
+      <a href="mailto:info@fundament-stroy.ru" class="footer-email">info@fundament-stroy.ru</a>
+      <p style="font-size:13px;line-height:1.5">Пн–Пт: 9:00–20:00<br>Сб: 10:00–17:00</p>
+    </div>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2026 ФУНДАМЕНТ. Все права защищены.</span>
+  <span>Политика конфиденциальности</span>
+</div>
+
+<div class="sticky-cta" id="stickyCta">
+  <a href="https://t.me/fundament_bot" target="_blank" class="sticky-btn call" title="Telegram">✈</a>
+  <a href="#form" class="sticky-btn" title="Рассчитать стоимость">🏠</a>
+</div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modalForm">
+      <h3>Вы на шаг ближе к своему дому</h3>
+      <p>Наш инженер перезвонит в течение 15 минут и ответит на все вопросы.</p>
+      <div class="modal-form">
+        <div class="form-group">
+          <label>Имя</label>
+          <input type="text" id="mName" placeholder="Ваше имя">
+        </div>
+        <div class="form-group">
+          <label>Телефон</label>
+          <input type="tel" id="mPhone" placeholder="+7 (___) ___-__-__">
+        </div>
+        <button class="submit-btn" onclick="submitModal()">Перезвоните мне →</button>
+        <p class="form-note">Согласен с политикой конфиденциальности</p>
+      </div>
+    </div>
+    <div class="success-msg" id="successMsg">
+      <div class="check">✅</div>
+      <h4>Заявка принята!</h4>
+      <p>Наш менеджер свяжется с вами в течение 15 минут.</p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
